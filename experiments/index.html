@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0f" />
+
+    <!-- Consent Mode v2 + GTM. See index.html for rationale. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){window.dataLayer.push(arguments);}
+      window.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'denied',
+        personalization_storage: 'denied',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      window.gtag('set', 'ads_data_redaction', true);
+      window.gtag('set', 'url_passthrough', true);
+    </script>
+    <script>
+      (function(){
+        var host = location.hostname;
+        if (host !== 'nuttapatk.dev' && host !== 'www.nuttapatk.dev') return;
+
+        function loadGTM(){
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+          })(window,document,'script','dataLayer','GTM-5T2973JX');
+        }
+
+        if (document.readyState === 'complete') {
+          setTimeout(loadGTM, 1500);
+        } else {
+          window.addEventListener('load', function(){ setTimeout(loadGTM, 1500); }, { once: true });
+        }
+      })();
+    </script>
+
+    <title>Experiments — Nuttapat K</title>
+    <meta
+      name="description"
+      content="Tech demos and visual explorations — Kubernetes architecture animations, WebAssembly experiments, and other side-quests from nuttapatk.dev."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://nuttapatk.dev/experiments" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nuttapatk.dev/experiments" />
+    <meta property="og:title" content="Experiments — Nuttapat K" />
+    <meta property="og:description" content="Interactive tech demos: Kubernetes architecture, WebAssembly, animated systems." />
+    <meta property="og:image" content="https://nuttapatk.dev/og.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <noscript>
+      <div style="padding:48px;max-width:680px;margin:0 auto;font-family:system-ui;color:#e7e7ee;background:#0a0a0f;">
+        <h1>Experiments</h1>
+        <p>This page hosts interactive tech demos (Kubernetes architecture animations, WebAssembly explorations). JavaScript required.</p>
+        <p>Main portfolio: <a href="https://nuttapatk.dev">nuttapatk.dev</a></p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/experiments.tsx"></script>
+  </body>
+</html>

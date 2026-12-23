@@ -57,6 +57,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         hire: resolve(__dirname, 'hire/index.html'),
         privacy: resolve(__dirname, 'privacy/index.html'),
+        experiments: resolve(__dirname, 'experiments/index.html'),
       },
       output: {
         // Stable, descriptive filenames. CSS lives in one bundle named

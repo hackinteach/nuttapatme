@@ -9,6 +9,7 @@ export function Footer() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p>© {new Date().getFullYear()} {profile.name}</p>
           <div className="flex flex-wrap items-center gap-4">
+            <a href="/experiments" className="hover:text-white/70">Experiments</a>
             <a href="/privacy" className="hover:text-white/70">Privacy</a>
             <button
               type="button"
