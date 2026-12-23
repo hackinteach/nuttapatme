@@ -5,6 +5,7 @@ import { CookieBanner } from "./components/CookieBanner";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { ExperimentCard } from "./components/experiments/ExperimentCard";
 import { ClusterDiagram } from "./components/experiments/ClusterDiagram";
+import { BurnRateDashboard } from "./components/experiments/BurnRateDashboard";
 
 export function ExperimentsPage() {
   return (
@@ -73,11 +74,13 @@ export function ExperimentsPage() {
             />
 
             <ExperimentCard
-              tag="03 · observability · d3"
+              tag="03 · observability · SRE"
               title="SLO burn-rate dashboard"
-              blurb="A compact SLO dashboard: error budget remaining, burn rate over 1h / 6h / 24h windows, and the alert that would fire. Based on the Google SRE Workbook's multi-window burn-rate approach."
-              status="planned"
-            />
+              blurb="A live SLO dashboard driven by a simulated request stream. Current SLI, error-budget remaining, runway, and a 1-hour burn-rate chart with 1× / 3× / 14.4× thresholds. Multi-window dual-condition alerting per the Google SRE Workbook — fast burn pages, slow burn tickets. Try the 'Inject incident' button to watch policies fire."
+              status="live"
+            >
+              <BurnRateDashboard />
+            </ExperimentCard>
           </div>
 
           {/* Footer note */}
